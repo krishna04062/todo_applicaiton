@@ -1,0 +1,32 @@
+:root {
+  /* Natural Color Design System */
+  --color-primary: #2F5D50;
+  --color-secondary: #6B8E23;
+  --color-accent: #8B6F47;
+  --color-background: #F7F6F2;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #2E2E2E;
+  --color-text-secondary: #6B6B6B;
+  --color-border: #DADADA;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-background);
+  min-height: 100vh;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}

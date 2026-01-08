@@ -1,0 +1,142 @@
+.calendar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: cal-fade-in 180ms ease-out;
+}
+
+.calendar-modal {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  width: 95%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  animation: cal-pop-in 220ms cubic-bezier(.2,.9,.25,1);
+  transform-origin: center;
+}
+
+.calendar-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #f5f5f5;
+  color: #000;
+}
+
+.calendar-header h2 {
+  margin: 0;
+}
+
+.calendar-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #000000;
+  text-shadow: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+@keyframes cal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cal-pop-in {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.cal-nav-btn {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 16px;
+  animation: cal-fade-in 220ms ease-out;
+}
+
+.cal-dow {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.cal-cell {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  min-height: 90px;
+  padding: 8px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.cal-cell.today {
+  box-shadow: 0 0 0 2px var(--color-secondary) inset;
+}
+
+.cal-cell.empty {
+  background: transparent;
+  border: none;
+}
+
+.cal-cell:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.10);
+}
+
+.cal-cell:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.cal-date {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.cal-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.cal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.cal-dot.green {
+  background: #2E7D32; /* green */
+  box-shadow: 0 0 0 2px rgba(46,125,50,0.15);
+}
